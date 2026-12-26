@@ -1,0 +1,33 @@
+name: Publish Foundry module
+on:
+  push:
+    branches: [main]
+    paths: [module.json, .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: foundry-module-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node --check scripts/loading-progress.js
+          node tests/smoke.cjs
+          version=$(jq -er '.version | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' module.json)
+          tag="v$version"
+          archive="fvtt-loading-progress-$tag.zip"
+          jq -e --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$archive" '.download == $url' module.json
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; not overwriting."
+            exit 0
+          fi
+          zip -r "$archive" module.json scripts styles README.md CHANGELOG.md
+          gh release create "$tag" "$archive" module.json --target "$GITHUB_SHA" --title "$tag" --notes-file CHANGELOG.md --latest

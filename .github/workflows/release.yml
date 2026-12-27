@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          node --check scripts/loading-progress.js
+          node --check scripts/loading-progress-v132.js
           node tests/smoke.cjs
           version=$(jq -er '.version | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' module.json)
           tag="v$version"
@@ -29,8 +29,9 @@ jobs:
             echo "Release $tag already exists; not overwriting."
             exit 0
           fi
-          zip -r "$archive" module.json scripts styles README.md CHANGELOG.md LICENSE
+          zip -r "$archive" module.json scripts styles assets README.md CHANGELOG.md LICENSE
           unzip -t "$archive"
+          unzip -p "$archive" assets/d20-v132.webp | cmp - assets/d20-v132.webp
           unzip -p "$archive" LICENSE | cmp - LICENSE
           unzip -p "$archive" module.json | cmp - module.json
           for path in $(jq -r '(.esmodules // [])[], (.scripts // [])[], (.styles // [])[]' module.json); do

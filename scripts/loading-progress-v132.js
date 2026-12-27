@@ -1,4 +1,4 @@
-/** FVTT Loading Progress 1.3.1 — early library overlay for Foundry v13/v14. */
+/** FVTT Loading Progress 1.3.2 — early library overlay for Foundry v13/v14. */
 const ID = "fvtt-loading-progress", SOCKET = `module.${ID}`;
 const STYLES = {bar:"Standard progress bar",spinner:"Spinner",circle:"Progress circle",hourglass:"Hourglass",milestones:"Progress bar with stages",gauge:"Radial gauge",countdown:"Circular countdown"};
 const DEFAULT = {titleText:"Foundry Virtual Tabletop",iconImage:"",accentColor:"#d8a657",progressColor:"#d8a657",backgroundColor:"#040507",panelColor:"#0f1115",textColor:"#f0eee8",mutedColor:"#aaa59a",progressStyle:"bar",showETA:true,showDetails:true};
@@ -6,7 +6,8 @@ const STAGES = [
   ["modules", "Modules", 6], ["init", "Initialize", 42], ["i18nInit", "Localization", 50], ["setup", "World setup", 70], ["canvasInit", "Scene setup", 82], ["canvasReady", "Scene ready", 94], ["ready", "Ready", 100]
 ];
 // Inline SVGs keep early loading independent of icon fonts and external assets.
-const DIE = '<svg class="flp-mark-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 3 58 18 58 46 32 61 6 46 6 18Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 3 17 21 47 21Z M6 18 17 21 6 46Z M58 18 47 21 58 46Z M32 61 17 21 47 21Z" fill="currentColor" fill-opacity=".24"/><path d="M32 3 17 21 6 18 M32 3 47 21 58 18 M17 21 6 46 32 61 58 46 47 21 M17 21 47 21 32 61Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><text x="32" y="36" fill="currentColor" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">20</text></svg>';
+const FALLBACK_DIE = '<svg class="flp-mark-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 3 58 18 58 46 32 61 6 46 6 18Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 3 17 21 47 21Z M6 18 17 21 6 46Z M58 18 47 21 58 46Z M32 61 17 21 47 21Z" fill="currentColor" fill-opacity=".24"/><path d="M32 3 17 21 6 18 M32 3 47 21 58 18 M17 21 6 46 32 61 58 46 47 21 M17 21 47 21 32 61Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><text x="32" y="36" fill="currentColor" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">20</text></svg>';
+const DIE = '<img class="flp-mark-icon flp-default-die" src="modules/fvtt-loading-progress/assets/d20-v132.webp" alt="" draggable="false">';
 const STEP_ICONS = {
   modules:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   init:'<path d="M12 2v10 M6 5a9 9 0 1 0 12 0"/>',
@@ -83,7 +84,7 @@ function applyTheme(){
 }
 function mount(){
   if(state.finished||state.hidden||root)return;if(!document.body){requestAnimationFrame(mount);return;}
-  root=document.createElement("div");root.id=ID;
+  root=document.createElement("div");root.id=ID;root.dataset.release="1.3.2";
   root.innerHTML=`<div class="flp-backdrop"></div><main class="flp-card" aria-label="Foundry loading progress">
     <div class="flp-mark" aria-hidden="true">${DIE}<img class="flp-mark-image" alt="" hidden></div>
     <div class="flp-world"></div><h1 class="flp-label" role="status"></h1><div class="flp-detail"></div>
@@ -92,10 +93,11 @@ function mount(){
       <div class="flp-ring"><span></span></div><div class="flp-hourglass"><i></i></div><div class="flp-gauge"><span></span></div>
       <div class="flp-milestones" aria-hidden="true">${STAGES.map(s=>`<span data-stage="${s[0]}">${s[1]}</span>`).join("")}</div>
     </div><div class="flp-meta"><span class="flp-count"></span><span class="flp-percent">2%</span></div>
-    <div class="flp-eta"></div><ol class="flp-steps">${STAGES.map(stepMarkup).join("")}</ol>
+    <div class="flp-eta"></div><ol class="flp-steps flp-dashboard">${STAGES.map(stepMarkup).join("")}</ol>
     <div class="flp-warning" role="status"></div><button type="button" class="flp-dismiss">Hide</button></main>`;
   document.body.append(root);q(".flp-dismiss").addEventListener("click",()=>close(false));
   q(".flp-mark-image").addEventListener("error",()=>{q(".flp-mark-image").hidden=true;q(".flp-mark-icon").removeAttribute("hidden");console.warn(`${ID} | Custom logo failed to load`);});
+  q(".flp-default-die").addEventListener("error",()=>{const old=q(".flp-default-die");if(!old)return;const hidden=old.hasAttribute("hidden");old.outerHTML=FALLBACK_DIE;if(hidden)q(".flp-mark-icon").setAttribute("hidden","");});
   applyTheme();requestAnimationFrame(animate);
 }
 function render(){

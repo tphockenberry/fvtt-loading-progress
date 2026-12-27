@@ -1,6 +1,6 @@
 # FVTT Loading Progress
 
-A Forge-style loading overlay for Foundry Virtual Tabletop v13/v14, current release v1.3.1.
+A Forge-style loading overlay for Foundry Virtual Tabletop v13/v14, current release v1.3.2.
 
 ## Installation
 
@@ -22,7 +22,7 @@ The early overlay reads persisted world settings where available, falls back to 
 
 ## Progress and ETA
 
-The overlay observes manifest-declared local JavaScript and CSS resource timing entries, shows the most recently observed resource and the counts, then follows the Foundry `init`, `i18nInit`, `setup`, `canvasInit`, `canvasReady`, and `ready` hooks. Resource completion does not prove module execution has completed. Dashboard lights show grey for pending, amber for current, and green for completed observed stages. Unobserved hooks retain a grey dashed outline and an explicit status; the lights do not imply that skipped hooks completed. The default faceted D20 rotates using CSS; a custom logo remains static. The progress percentages are weighted estimates rather than byte-transfer measurements.
+The overlay observes manifest-declared local JavaScript and CSS resource timing entries, shows the most recently observed resource and the counts, then follows the Foundry `init`, `i18nInit`, `setup`, `canvasInit`, `canvasReady`, and `ready` hooks. Resource completion does not prove module execution has completed. Dashboard lights show grey for pending, amber for current, and green for completed observed stages. Unobserved hooks retain a grey dashed outline and an explicit status; the lights do not imply that skipped hooks completed. The default uses the supplied D20 artwork with a transparent background and CSS rotation; custom logos remain unchanged. Versioned script and stylesheet paths prevent stale v1.3.1 browser assets from being reused. If an old layout persists, restart the Foundry instance and reload the browser. Clear the custom logo setting to use the new default. The progress percentages are weighted estimates rather than byte-transfer measurements.
 
 The countdown uses observed progress and a rolling average of successful load durations stored locally for the world, system, Foundry version and user role. The first load may initially show “Estimating time remaining…”; estimates can change as progress advances and an expired estimate is explicitly marked as exceeded. The timer never forces completion; only Foundry's `ready` hook does. Nothing is sent to a remote analytics service.
 

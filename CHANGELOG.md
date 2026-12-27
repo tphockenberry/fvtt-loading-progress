@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.2
+- Version script and stylesheet paths to prevent stale loading UI assets; strengthen dashboard layout selectors.
+- Bundle transparent D20 artwork and rotate it using CSS. The supplied file contained one static PNG frame, not an animated GIF; original 3D motion could not be preserved.
+- Preserve custom logos, reduced motion and LICENSE packaging.
+
 ## v1.3.1
 - Replace the default gold-circle logo with a rotating, accent-colored SVG D20; custom logos remain static and reduced-motion preferences are respected.
 - Replace the detailed step list with seven ordered dashboard lights: grey pending, amber active, green complete, and dashed grey for unobserved hooks.

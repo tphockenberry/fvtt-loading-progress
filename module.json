@@ -2,7 +2,7 @@
   "id": "fvtt-loading-progress",
   "title": "FVTT Loading Progress",
   "description": "Detailed Foundry loading overlay with estimated time remaining and seven configurable progress styles.",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "authors": [
     {
       "name": "Tony / ChatGPT"
@@ -14,14 +14,14 @@
   },
   "library": true,
   "esmodules": [
-    "scripts/loading-progress.js"
+    "scripts/loading-progress-v132.js"
   ],
   "styles": [
-    "styles/loading-progress.css"
+    "styles/loading-progress-v132.css"
   ],
   "socket": true,
   "url": "https://github.com/tphockenberry/fvtt-loading-progress",
   "manifest": "https://github.com/tphockenberry/fvtt-loading-progress/releases/latest/download/module.json",
-  "download": "https://github.com/tphockenberry/fvtt-loading-progress/releases/download/v1.3.1/fvtt-loading-progress-v1.3.1.zip",
+  "download": "https://github.com/tphockenberry/fvtt-loading-progress/releases/download/v1.3.2/fvtt-loading-progress-v1.3.2.zip",
   "changelog": "https://github.com/tphockenberry/fvtt-loading-progress/blob/main/CHANGELOG.md"
 }

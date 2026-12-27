@@ -53,3 +53,13 @@
 @media(max-width:500px){#fvtt-loading-progress .flp-card{padding:18px}#fvtt-loading-progress .flp-steps{grid-template-columns:repeat(4,minmax(0,1fr))}#fvtt-loading-progress .flp-label{font-size:21px}}
 @media(prefers-reduced-motion:reduce){#fvtt-loading-progress,#fvtt-loading-progress *{animation:none!important;transition:none!important}}
 #fvtt-loading-progress[data-details=false] .flp-count{display:none}
+
+/* Versioned dashboard selectors prevent old cached styles from overriding the new layout. */
+#fvtt-loading-progress[data-release="1.3.2"] .flp-dashboard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:row;gap:8px 4px;text-align:center}
+#fvtt-loading-progress[data-release="1.3.2"] .flp-dashboard>li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
+#fvtt-loading-progress[data-release="1.3.2"] .flp-dashboard .flp-step-light{display:grid;place-items:center;width:42px;height:42px;opacity:1}
+#fvtt-loading-progress[data-release="1.3.2"] .flp-dashboard .flp-step-light svg{display:block;width:24px;height:24px}
+#fvtt-loading-progress[data-release="1.3.2"] .flp-mark:has(.flp-default-die:not([hidden])){width:88px;height:88px}
+#fvtt-loading-progress .flp-default-die{width:88px;height:88px;object-fit:contain;animation:flp-spin 5s linear infinite}
+@media(max-width:500px){#fvtt-loading-progress[data-release="1.3.2"] .flp-dashboard{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#fvtt-loading-progress[data-release="1.3.2"][data-details=false] .flp-dashboard{display:none}

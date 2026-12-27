@@ -29,5 +29,16 @@ jobs:
             echo "Release $tag already exists; not overwriting."
             exit 0
           fi
-          zip -r "$archive" module.json scripts styles README.md CHANGELOG.md
-          gh release create "$tag" "$archive" module.json --target "$GITHUB_SHA" --title "$tag" --notes-file CHANGELOG.md --latest
+          zip -r "$archive" module.json scripts styles README.md CHANGELOG.md LICENSE
+          unzip -t "$archive"
+          unzip -p "$archive" LICENSE | cmp - LICENSE
+          unzip -p "$archive" module.json | cmp - module.json
+          for path in $(jq -r '(.esmodules // [])[], (.scripts // [])[], (.styles // [])[]' module.json); do
+            unzip -l "$archive" "$path" >/dev/null
+          done
+          gh release create "$tag" "$archive" module.json --target "$GITHUB_SHA" --title "$tag" --notes-file <(awk '/^## v/{if (found) exit; found=1; next} found' CHANGELOG.md) --latest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fvtt-loading-progress-installable
+          path: fvtt-loading-progress-v*.zip
+          if-no-files-found: ignore
